@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tic-Tac-Toe Game</title>
+    <link rel="stylesheet" href="tictactoe.css"/>
+</head>
+<body>
+    <!-- mode selection popup -->
+     <div class="mode-popup active" id="modePopup">
+        <div class="popup-content">
+            <h2>Select Game Mode</h2>
+            <button id="humanVsHuman">Human Vs Human</button>
+            <button id="humanVsComputer">Human Vs Computer</button>
+        </div>
+     </div>
+
+
+    <video autoplay loop muted class="back-video">
+        <source src="C:\Users\ALG\javascript\Tic Tac Toe Game\video_20250730_124212.mp4" type="video/mp4" >
+    </video>
+
+    <div class="msg-container hide">
+        <p id = "msg"></p>
+        <button id="newgame">New Game</button>
+    </div>
+    <main>
+        <h1>Tic Tac Toe</h1>
+        <p id="turn-status"></p>
+        <div class="container">
+            <div class="game">
+                <button class="box"></button>
+                <button class="box"></button>
+                <button class="box"></button>
+                <button class="box"></button>
+                <button class="box"></button>
+                <button class="box"></button>
+                <button class="box"></button>
+                <button class="box"></button>
+                <button class="box"></button>
+            </div>
+        </div>
+        <button id="reset">Reset Game</button>
+    </main>
+    <a href="#top" class="Scroll-to-top"></a>
+    <div id="top"></div>
+
+    <audio id="win" src="C:\Users\ALG\javascript\Tic Tac Toe Game\winning-218995.mp3" preload="auto"></audio>
+    <audio id="click" src="C:\Users\ALG\javascript\Tic Tac Toe Game\mixkit-handgun-click-1660.mp3" preload="auto"></audio>
+    <audio id="button" src="C:\Users\ALG\javascript\Tic Tac Toe Game\mixkit-select-click-1109.wav" preload="auto"></audio>
+    <audio id="draw" src="C:\Users\ALG\javascript\Tic Tac Toe Game\game-over-39-199830.mp3" preload="auto"></audio>
+
+    <script src="tictactoe.js"></script>
+</body>
+</html>

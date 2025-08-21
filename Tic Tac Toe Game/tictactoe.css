@@ -1,0 +1,455 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: rgb(10, 193, 138);
+    text-align: center;
+}
+
+.back-video {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+}
+
+h1 {
+    font-size: 70px;
+    color: white;
+    text-shadow: 0 0 10px cyan,
+                 0 0 20px cyan,
+                 0 0 30px cyan;
+    cursor: pointer;
+}
+
+#turn-status {
+    color: #fff;
+    font-size: 2.2rem;
+    margin-top: 7vh;
+    text-shadow: 0 0 20px yellow;
+    cursor: pointer;
+}
+
+.container {
+    min-height: 65vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+.game {
+    height: 60vmin;
+    width: 60vmin;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 2vmin;
+    
+}
+.box {
+    height: 18vmin;
+    width: 18vmin;
+    border-radius: 1rem;
+    border: 5px solid rgb(0, 238, 255);
+    background-color: transparent;
+    box-shadow: 0 0 1rem rgba(0, 108, 249, 0.7),0 0 1rem rgba(0, 108, 249, 0.7);
+    font-size: 70px;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    cursor: pointer;
+}
+
+.box:active {
+    background-color: rgb(45, 45, 129);
+}
+
+.o {
+    text-shadow: 0px 0px 15px cyan,
+                  0px 0px 35px cyan;
+    -webkit-text-stroke: 1.8px rgb(60, 0, 255);
+    color: white;
+}
+
+.x {
+    text-shadow: 0px 0px 15px rgb(245, 115, 115),
+                 0px 0px 35px rgb(251, 75, 75),
+                 0px 0px 55px red;
+    color: white;
+    -webkit-text-stroke: 1.7px red;
+}
+
+#reset {
+    display: inline;
+    background-color: black;
+    font-weight: bold;
+    font-size: 1.6rem;
+    margin-top: 12px;
+    margin-bottom: 20px;
+
+    padding: 10px 30px;
+    border: none;
+    outline: none;
+    color: #fff;
+    cursor: pointer;
+    position: relative;
+    z-index: 0;
+    border-radius: 12px
+}
+
+#reset::after {
+    content: "";
+    z-index: -1;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-color: #141111;
+    left: 0;
+    top: 0;
+    border-radius: 10px;
+}
+
+#reset::before {
+    content: "";
+    background: linear-gradient(
+        45deg,
+        #ff0000, #ff7300, #fff800, #48ff00,
+        #00ff05, #0028ff, #ff00c8, #ff0000
+    );
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    background-size: 400%;
+    z-index: -1;
+    width: calc(100% + 20px);
+    height: calc(100% + 20px);
+    filter: blur(10px);
+    animation: glowing 20s linear infinite;
+    transition: opacity .3s ease-in-out;
+    border-radius: 20px;
+    opacity: 0;
+}
+
+@keyframes glowing {
+    0% {background-position: 0 0;}
+    50% {background-position: 400% 0;}
+    100% {background-position: 0 0;}
+}
+
+#reset:hover::before {
+    opacity: 1;
+}
+
+#reset:active::after {
+    background: transparent;
+}
+
+#reset:active {
+    color: #000;
+    font-weight: bold;
+}
+
+#newgame {
+    display: inline;
+    background-color: black;
+    color: white;
+    border-radius: 1rem;
+    font-weight: bold;
+    font-size: 1.6rem;
+    margin-top: 40px;
+
+    padding: 10px 30px;
+    border: none;
+    outline: none;
+    color: #fff;
+    cursor: pointer;
+    position: relative;
+    z-index: 0;
+    border-radius: 12px
+}
+
+#newgame::after {
+    content: "";
+    z-index: -1;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-color: #141111;
+    left: 0;
+    top: 0;
+    border-radius: 10px;
+}
+
+#newgame::before {
+    content: "";
+    background: linear-gradient(
+        45deg,
+        #ff0000, #ff7300, #fff800, #48ff00,
+        #00ff05, #0028ff, #ff00c8, #ff0000
+    );
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    background-size: 400%;
+    z-index: -1;
+    width: calc(100% + 20px);
+    height: calc(100% + 20px);
+    filter: blur(10px);
+    animation: glow 20s linear infinite;
+    transition: opacity .3s ease-in-out;
+    border-radius: 20px;
+    opacity: 0;
+}
+
+@keyframes glow {
+    0% {background-position: 0 0;}
+    50% {background-position: 400% 0;}
+    100% {background-position: 0 0;}
+}
+
+#newgame:hover::before {
+    opacity: 1;
+}
+
+#newgame:active::after {
+    background: transparent;
+}
+
+#newgame:active {
+    color: #000;
+    font-weight: bold;
+}
+
+
+#msg {
+    color: white;
+    text-shadow: 0 0 10px yellow,
+                 0 0 20px yellow,
+                 0 0 30px yellow;
+    cursor: pointer;
+    font-size: 9vmin;
+    text-decoration: solid;
+    margin-top: 100px;
+}
+
+.msg-container {
+    height: 100vmin;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.hide {
+    display: none;
+}
+
+.Scroll-to-top{
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: transparent;
+    box-shadow: 0 0 1rem rgb(251, 250, 250);
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+}
+
+.Scroll-to-top::after {
+    content: "\2193";
+    font-size: 24px;
+    color: rgb(255, 253, 253);
+}
+
+.Scroll-to-top:hover {
+    background-color: red;
+}
+.Scroll-to-top:active{
+    background-color: blue;
+}
+
+/* mode selection popup */
+.mode-popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 100vw;
+    background-color: rgba(0,0,0,0.6);
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.popup-content {
+    width: 300px;
+    height: 300px;
+    background-color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    /* padding: 20px; */
+
+
+    border-radius: 1rem;
+    font-weight: bold;
+    font-size: 1.6rem;
+    margin-top: 40px;
+
+    padding: 10px 30px;
+    border: none;
+    outline: none;
+    color: #fff;
+    cursor: pointer;
+    position: relative;
+    z-index: 0;
+}
+.popup-content::after {
+    content: "";
+    z-index: -1;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-color: #f5f3f3;
+    left: 0;
+    top: 0;
+    border-radius: 10px;
+}
+
+.popup-content::before {
+    content: "";
+    background: linear-gradient(
+        45deg,
+        cyan, #0028ff,rgb(0, 170, 255)
+    );
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    background-size: 400%;
+    z-index: -1;
+    width: calc(100% + 20px);
+    height: calc(100% + 20px);
+    filter: blur(10px);
+    animation: glows 15s linear infinite;
+    transition: opacity .1s ease-in-out;
+    border-radius: 20px;
+    opacity: 0;
+}
+
+@keyframes glows {
+    0% {background-position: 0 0;}
+    50% {background-position: 400% 0;}
+    100% {background-position: 0 0;}
+}
+
+.popup-content:hover::before {
+    opacity: 1;
+}
+
+.popup-content h2 {
+    margin-bottom: 20px;
+    font-size: 2rem;
+    color: black;
+}
+
+.popup-content button {
+    margin: 10px 0;
+    padding: 12px 20px;
+    width: 80%;
+    font-size: 1rem;
+    font-weight: bold;
+    background-color: black;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.popup-content button:hover {
+    background-color: #333;
+}
+
+.mode-popup:not(.active) {
+   display: none;
+}
+
+/* media queries for responsiveness */
+
+@media (max-width : 768px){
+    h1 {
+        font-size: 8vmin;
+    }
+    .container {
+        height: auto;
+        padding: 10px;
+    }
+    .game {
+        width: 80vmin;
+        height: 80vmin;
+        gap: 3vmin;
+    }
+    .box{
+        width: 24vmin;
+        height: 24vmin;
+        font-size: 8vmin;
+    }
+    #msg {
+        font-size: 8vmin;
+        margin-top: 50px;
+    }
+    #reset, #newgame {
+        font-size: 8vmin;
+        padding: 8px 24px;
+    }
+    .Scroll-to-top {
+        width: 40px;
+        height: 40px;
+    }
+    .Scroll-to-top::after {
+        font-size: 20px;
+    }
+}
+
+@media (max-width : 480px){
+    .game {
+        width: 90vmin;
+        height: 90vmin;
+        gap: 2vmin;
+    }
+    .box{
+        width: 28vmin;
+        height: 28vmin;
+        font-size: 9vmin;
+    }
+    h1 {
+        font-size: 9vmin;
+    }
+    #msg {
+        font-size: 7vmin;
+    }
+    #reset, #newgame {
+        font-size: 1rem;
+        padding: 6px 18px;
+    }
+    .Scroll-to-top {
+        bottom: 15px;
+        right: 15px;
+    }
+}
